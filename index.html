@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahyadri Trip Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, a little dreamy — an aunty's invite, not a travel ad
+   IDEA: a hand-painted travel postcard from the Sahyadri, with a ticking departure board
+   PICTURE: a real photo of misty tea hills with drifting mist and birds over it; photo postcards below
+   COLOUR and TYPE: forest green ground, mist sage, marigold accent; Yeseva One + Mukta
+   LAYOUT: scene fills top of screen, title + countdown card overlaps its base, then postcards */
+:root{color-scheme:dark;--bg:#0d2a21;--bg2:#12382c;--ink:#f6f0e2;--soft:#c9dccf;--gold:#f2a52b;--line:rgba(246,240,226,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Yeseva One",Georgia,serif;font-weight:400}
+.hero{position:relative;height:min(62vh,600px);min-height:330px;overflow:hidden}
+.hero svg,.hero .photo{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,42,33,0) 45%,#0d2a21 100%);pointer-events:none}
+.hero .photo{object-fit:cover;animation:zoom 30s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.mist{animation:drift 26s ease-in-out infinite alternate}
+.mist.b{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(80px)}}
+.fall{stroke-dasharray:6 10;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.bird{animation:fly 40s linear infinite}
+@keyframes fly{from{transform:translate(-200px,0)}to{transform:translate(1500px,-60px)}}
+.card{position:relative;margin:-90px auto 0;max-width:760px;padding:0 max(4vw,16px)}
+.inner{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,40px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.kick{color:var(--gold);font-weight:600;font-size:17px;margin:0}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance}
+.sub{color:var(--soft);margin:0 auto;max-width:34em}
+.when{display:inline-block;margin:18px 0 6px;padding:8px 18px;border-radius:99px;background:rgba(242,165,43,.14);color:var(--gold);font-weight:700;white-space:nowrap}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px);margin:22px 0 4px}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 4px 10px}
+.num{display:block;font-size:clamp(32px,8vw,52px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.num.tick{animation:pop .45s ease}
+@keyframes pop{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.lab{font-size:14px;color:var(--soft)}
+.done{display:none;font-size:22px;color:var(--gold);margin-top:16px}
+.band{padding:clamp(36px,5vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2{font-size:clamp(28px,4.4vw,36px);line-height:1.1;margin:0 0 18px;text-wrap:balance}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.pc{flex:0 0 min(74vw,280px);scroll-snap-align:start;background:#f6f0e2;color:#1d2b24;border-radius:14px;padding:10px 10px 14px;transform:rotate(var(--r));margin:8px 4px}
+.pc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#cfdcd3}
+.pc b{display:block;font-family:"Yeseva One",serif;font-weight:400;font-size:20px;margin:10px 4px 0}
+.pc span{display:block;font-size:15px;margin:0 4px;color:#4b5d53}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.foot{text-align:center;padding:10px 16px 56px;color:var(--soft)}
+.foot .sig{font-family:"Yeseva One",serif;font-size:26px;color:var(--ink);display:block;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.mist,.bird,.num.tick,.hero .photo{animation:none}}
+@media(max-width:600px){.card{margin-top:-60px}.lab{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="hero" aria-label="A waterfall in a misty green valley">
+<img class="photo" src="hero.jpg" alt="" style="object-position:50% 42%">
+<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <filter id="blur" filterUnits="userSpaceOnUse" x="-400" y="0" width="2000" height="700"><feGaussianBlur stdDeviation="22"/></filter>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0d2a21" stop-opacity="0"/><stop offset="1" stop-color="#0d2a21"/></linearGradient>
+  </defs>
+  <g class="bird" fill="none" stroke="#1f2b27" stroke-width="2.6" stroke-linecap="round">
+    <path d="M100 150 q8 -8 16 0 q8 -8 16 0"/><path d="M140 175 q6 -6 12 0 q6 -6 12 0"/><path d="M75 185 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+  <ellipse class="mist" cx="400" cy="330" rx="460" ry="40" fill="#ffffff" opacity=".18" filter="url(#blur)"/>
+  <ellipse class="mist b" cx="900" cy="420" rx="420" ry="38" fill="#ffffff" opacity=".15" filter="url(#blur)"/>
+
+</svg>
+</header>
+
+<main>
+<section class="card">
+  <div class="inner">
+    <p class="kick">You're invited!</p>
+    <h1>Into the Sahyadri — a Western Ghats getaway</h1>
+    <p class="sub">Misty hills, ancient temples, fresh coffee and good company. Pack your bags — nature is calling!</p>
+    <span class="when">Saturday, 19 December 2026 · night</span>
+    <div class="cd" id="cd" role="timer" aria-live="off">
+      <div class="cell"><span class="num" id="d">--</span><span class="lab">days</span></div>
+      <div class="cell"><span class="num" id="h">--</span><span class="lab">hours</span></div>
+      <div class="cell"><span class="num" id="m">--</span><span class="lab">minutes</span></div>
+      <div class="cell"><span class="num" id="s">--</span><span class="lab">seconds</span></div>
+    </div>
+    <p class="done" id="done">The journey has begun — happy travels!</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2>A glimpse of where we're headed</h2>
+  <div class="cards" id="cards">
+    <figure class="pc" style="--r:-1.5deg">
+      <img src="chikmagalur.jpg" alt="Chikmagalur" loading="lazy">
+      <b>Chikmagalur</b><span>Coffee in hand, clouds on the hills</span>
+    </figure>
+    <figure class="pc" style="--r:1.2deg">
+      <img src="belur.jpg" alt="Belur after the rain" loading="lazy">
+      <b>Belur after the rain</b><span>The Chennakeshava temple glowing at dusk</span>
+    </figure>
+    <figure class="pc" style="--r:-0.8deg">
+      <img src="halebidu.jpg" alt="Halebidu" loading="lazy">
+      <b>Halebidu</b><span>Hoysala stone carvings, nearly 900 years old</span>
+    </figure>
+    <figure class="pc" style="--r:1.6deg">
+      <img src="sringeri.jpg" alt="Sringeri" loading="lazy">
+      <b>Sringeri</b><span>Sunset skies over the Vidyashankara temple</span>
+    </figure>
+    <figure class="pc" style="--r:-1.2deg">
+      <img src="horanadu.jpg" alt="Horanadu" loading="lazy">
+      <b>Horanadu</b><span>Darshan of Annapoorneshwari, goddess of food</span>
+    </figure>
+    <figure class="pc" style="--r:0.9deg">
+      <img src="peaks1.jpg" alt="Above the clouds" loading="lazy">
+      <b>Above the clouds</b><span>Grassy ridges wrapped in mist</span>
+    </figure>
+    <figure class="pc" style="--r:-1.6deg">
+      <img src="road1.jpg" alt="Hairpin bends" loading="lazy">
+      <b>Hairpin bends</b><span>A view at every single turn</span>
+    </figure>
+    <figure class="pc" style="--r:1.3deg">
+      <img src="road2.jpg" alt="Through the forest" loading="lazy">
+      <b>Through the forest</b><span>Rain-washed roads under tall trees</span>
+    </figure>
+  </div>
+  <div class="nav"><button id="prev" aria-label="Previous picture">‹</button><button id="next" aria-label="Next picture">›</button></div>
+</section>
+
+<footer class="foot">
+  <span class="sig">Let the adventure begin!</span>
+</footer>
+</main>
+
+<script>
+{
+  // Departure: 19 Dec 2026, 9:00 PM India time
+  const TARGET = new Date('2026-12-19T21:00:00+05:30').getTime();
+
+
+  const els = { d: document.getElementById('d'), h: document.getElementById('h'), m: document.getElementById('m'), s: document.getElementById('s') };
+  const pad = n => String(n).padStart(2, '0');
+  const set = (el, v) => { if (el.textContent !== v) { el.textContent = v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } };
+  let timer;
+  const tick = () => {
+    let diff = Math.max(0, TARGET - Date.now());
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    set(els.d, String(d)); set(els.h, pad(h)); set(els.m, pad(m)); set(els.s, pad(s));
+    if (TARGET - Date.now() <= 0) { document.getElementById('done').style.display = 'block'; clearInterval(timer); }
+  };
+  tick();
+  timer = setInterval(tick, 1000);
+
+  const cards = document.getElementById('cards');
+  const step = dir => { const c = cards.querySelector('.pc'); cards.scrollBy({ left: dir * (c.offsetWidth + 16), behavior: 'smooth' }); };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  cards.tabIndex = 0;
+  cards.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+}
+</script>
+</body>
+</html>
